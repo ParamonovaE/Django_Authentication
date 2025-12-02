@@ -1,0 +1,48 @@
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"
+}
+
+### Список ролей (доступно только админу)
+GET http://127.0.0.1:8000/api/rbac/roles/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo4LCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzY0NzYyNzQxfQ.82CJ4ygwTP5RbymRP726EAjXwXdU5iFnqaBxR3vHFk4
+
+
+### Список ресурсов
+GET http://127.0.0.1:8000/api/rbac/resources/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo4LCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzY0NzYyNzQxfQ.82CJ4ygwTP5RbymRP726EAjXwXdU5iFnqaBxR3vHFk4
+
+
+### Список разрешений (read/write/update/delete)
+GET http://127.0.0.1:8000/api/rbac/permissions/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo4LCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzY0NzYyNzQxfQ.82CJ4ygwTP5RbymRP726EAjXwXdU5iFnqaBxR3vHFk4
+
+
+### Права конкретной роли 
+GET http://127.0.0.1:8000/api/rbac/roles/1/permissions/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo4LCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzY0NzYyNzQxfQ.82CJ4ygwTP5RbymRP726EAjXwXdU5iFnqaBxR3vHFk4
+
+
+### Назначить роль пользователю (только админ)
+POST http://127.0.0.1:8000/api/rbac/assign-role/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo4LCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzY0NzYyNzQxfQ.82CJ4ygwTP5RbymRP726EAjXwXdU5iFnqaBxR3vHFk4
+
+{
+  "user_id": 3,
+  "role_id": 2
+}
+
+### Добавить разрешение роли 
+POST http://127.0.0.1:8000/api/rbac/add-role-permission/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo4LCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzY0NzYyNzQxfQ.82CJ4ygwTP5RbymRP726EAjXwXdU5iFnqaBxR3vHFk4
+
+{
+  "role_id": 2,
+  "resource_id": 1,
+  "permission_id": 2
+}

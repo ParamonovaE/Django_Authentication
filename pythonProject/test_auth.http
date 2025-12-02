@@ -1,0 +1,47 @@
+### Регистрация пользователя
+POST http://127.0.0.1:8000/api/auth/register/
+Content-Type: application/json
+
+{
+  "email": "neww@example.com",
+  "password": "123456",
+  "password_repeat": "123456",
+  "first_name": "lаша",
+  "last_name": "Карпов",
+  "middle_name": "Сергеевич"
+}
+
+
+### Логин пользователя
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
+
+{
+  "email": "new@example.com",
+  "password": "123456"
+}
+
+### Проверка токена 
+GET http://127.0.0.1:8000/api/auth/test-auth/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjozLCJlbWFpbCI6Im5ld0BleGFtcGxlLmNvbSIsImV4cCI6MTc2NDcxNDc0MH0.JscaquvkNILMsNlsAiQQXaTOUGAw3jBoB0j85evsmTw
+
+### Обновление профиля 
+PUT http://127.0.0.1:8000/api/auth/me/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoyLCJlbWFpbCI6Iml2YW5AZXhhbXBsZS5jb20iLCJleHAiOjE3NjQ3MDg4NzZ9.T7G-iPXrTkLcnU2G1YpN32hCHGNDcyrRpmmW6_F3RnM
+
+{
+  "first_name": "Иван",
+  "last_name": "Иванов",
+  "middle_name": "Иванович"
+}
+
+### Мягкое удаление 
+DELETE http://127.0.0.1:8000/api/auth/me/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoyLCJlbWFpbCI6Iml2YW5AZXhhbXBsZS5jb20iLCJleHAiOjE3NjQ3MDg4NzZ9.T7G-iPXrTkLcnU2G1YpN32hCHGNDcyrRpmmW6_F3RnM
+
+
+
+### Logout
+POST http://127.0.0.1:8000/api/auth/logout/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoyLCJlbWFpbCI6Iml2YW5AZXhhbXBsZS5jb20iLCJleHAiOjE3NjQ3MDg4NzZ9.T7G-iPXrTkLcnU2G1YpN32hCHGNDcyrRpmmW6_F3RnM

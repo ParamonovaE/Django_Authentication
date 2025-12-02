@@ -1,0 +1,29 @@
+### Без токена 
+GET http://127.0.0.1:8000/api/mock/products/
+
+
+### Как обычный user
+GET http://127.0.0.1:8000/api/mock/products/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjozLCJlbWFpbCI6Im5ld0BleGFtcGxlLmNvbSIsImV4cCI6MTc2NDc2NDUyM30.BIGc9IwxVfhNcD71l0jcScBsci0myXmhLLbZSrFLmBA
+
+### Как обычный user
+POST http://127.0.0.1:8000/api/mock/products/create/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjozLCJlbWFpbCI6Im5ld0BleGFtcGxlLmNvbSIsImV4cCI6MTc2NDc2NDUyM30.BIGc9IwxVfhNcD71l0jcScBsci0myXmhLLbZSrFLmBA
+
+{
+  "name": "Колбаса"
+}
+
+### Как admin 
+GET http://127.0.0.1:8000/api/mock/products/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo4LCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzY0NzY1MjA3fQ.pA7kBCo6K3A6Lrr84iyIjto1mny7ZDXHEz7-Bh_vgWY
+
+### Как admin 
+POST http://127.0.0.1:8000/api/mock/products/create/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo4LCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNzY0NzY1MjA3fQ.pA7kBCo6K3A6Lrr84iyIjto1mny7ZDXHEz7-Bh_vgWY
+
+{
+  "name": "Сыр"
+}
